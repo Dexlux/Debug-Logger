@@ -1,0 +1,117 @@
+{
+  "name": "debug-logger",
+  "displayName": "Debug Logger",
+  "description": "快速插入和删除调试日志的VS Code扩展",
+  "version": "1.0.1",
+  "publisher": "Dingning",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dexlux/Debug-Logger.git"
+  },
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:debugLogger.insertLog",
+    "onCommand:debugLogger.removeLog",
+    "onCommand:debugLogger.openConfig"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "debugLogger.insertLog",
+        "title": "插入调试日志"
+      },
+      {
+        "command": "debugLogger.removeLog",
+        "title": "删除调试日志"
+      },
+      {
+        "command": "debugLogger.openConfig",
+        "title": "打开调试日志配置"
+      },
+      {
+        "command": "debugLogger.resetCounter",
+        "title": "重置行号计数器"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "debugLogger.insertLog",
+        "key": "alt+d",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "debugLogger.removeLog",
+        "key": "alt+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "debugLogger.resetCounter",
+        "key": "alt+r",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Debug Logger",
+      "properties": {
+        "debugLogger.template": {
+          "type": "string",
+          "default": "console.error('${fileName}', ${lineNumber})",
+          "description": "调试日志模板，支持变量：${fileName}, ${lineNumber}, ${timestamp}"
+        },
+        "debugLogger.startLineNumber": {
+          "type": "number",
+          "default": 1,
+          "description": "起始行号"
+        },
+        "debugLogger.includeFileName": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否包含文件名"
+        },
+        "debugLogger.logMethod": {
+          "type": "string",
+          "enum": [
+            "console.log",
+            "console.error",
+            "console.warn",
+            "console.info"
+          ],
+          "default": "console.error",
+          "description": "日志方法"
+        },
+        "debugLogger.insertKeybinding": {
+          "type": "string",
+          "default": "alt+d",
+          "description": "插入日志快捷键"
+        },
+        "debugLogger.removeKeybinding": {
+          "type": "string",
+          "default": "alt+c",
+          "description": "删除日志快捷键"
+        },
+        "debugLogger.resetKeybinding": {
+          "type": "string",
+          "default": "alt+r",
+          "description": "重置计数器快捷键"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.126",
+    "@types/vscode": "^1.103.0",
+    "typescript": "^4.9.5"
+  }
+}
